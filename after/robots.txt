@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://isaiahbjork.github.io/speed-audit/after/sitemap.xml
