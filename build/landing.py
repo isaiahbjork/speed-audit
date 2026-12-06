@@ -23,7 +23,7 @@ html,body{overflow-x:clip}body{background:radial-gradient(ellipse 900px 520px at
 main{max-width:1080px;margin:0 auto}
 nav{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;height:68px;border-bottom:1px solid var(--border-muted)}
 .brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:500;font-size:15px}
-.brand b{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--text);color:#111;font-family:var(--display);font-style:italic;font-weight:700;font-size:15px}
+.brand .sig{display:block;height:26px;width:auto}.brand .sep{width:1px;height:16px;background:rgba(255,255,255,.2)}
 .navr{display:flex;gap:8px}
 .btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:10px;font-size:14px;font-weight:500;text-decoration:none;color:var(--text);border:1px solid var(--border-strong);background:var(--surface);box-shadow:var(--shadow-soft,inset 0 1px 0 rgba(255,255,255,.045));transition:background .15s ease,border-color .15s ease}
 .btn:hover{background:var(--surface-hover);border-color:#444}
@@ -70,10 +70,11 @@ html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 <title>Speed audit: Hollis Flower Studio, before and after</title>
 <meta name="description" content="A measured website speed and Core Web Vitals audit: a florist's homepage before and after optimisation, with Lighthouse scores, real throttled loads, a changelog and the full report.">
 <meta name="theme-color" content="#111111">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Speed audit"><meta property="og:title" content="Speed audit: Hollis Flower Studio, before and after"><meta property="og:description" content="Same design, same photos. A florist's homepage went from {fmt_s(bm['lcp'])} to {fmt_s(am['lcp'])} LCP on a phone, with Lighthouse scores, real throttled loads and the full report."><meta property="og:url" content="https://isaiahbjork.github.io/speed-audit/"><meta property="og:image" content="https://isaiahbjork.github.io/speed-audit/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Speed audit: same design, same photos, {fmt_s(bm['lcp'])} to {fmt_s(am['lcp'])} on a phone"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://isaiahbjork.github.io/speed-audit/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23ededed%22/%3E%3Ctext x=%2232%22 y=%2246%22 font-family=%22Georgia%22 font-style=%22italic%22 font-weight=%22700%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22%23111%22%3Eb%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/BjorkGroteskDisplay-Semibold-v3.woff2" as="font" type="font/woff2" crossorigin>
 <style>{CSS}</style></head><body>
-<nav><a class="brand" href="./"><b>b</b>Speed audit</a><div class="navr"><a class="btn" href="https://github.com/isaiahbjork/speed-audit">Source</a><a class="btn primary" href="report-card.pdf">Report card (PDF)</a></div></nav>
+<nav><a class="brand" href="./"><img class="sig" src="signature.svg" alt="Isaiah Bjorklund" width="128" height="26"><span class="sep" aria-hidden="true"></span>Speed audit</a><div class="navr"><a class="btn" href="https://github.com/isaiahbjork/speed-audit">Source</a><a class="btn primary" href="report-card.pdf">Report card (PDF)</a></div></nav>
 <main><header>
 <span class="pill"><span class="chip accent">Case study</span>Website speed &amp; quality audit</span>
 <h1 class="display">Same design, same photos. <em>{fmt_s(bm['lcp'])} → </em><span class="n">{fmt_s(am['lcp'])}</span><em> on a phone.</em></h1>
@@ -91,6 +92,8 @@ html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 open(f'{ROOT}/site/index.html', 'w').write(html)
 for f in ['report-card.pdf', 'report-card.png', 'CREDITS.md']:
     if os.path.exists(f'{ROOT}/{f}'): shutil.copy(f'{ROOT}/{f}', f'{ROOT}/site/{f}')
+shutil.copy(f'{ROOT}/build/brand/signature.svg', f'{ROOT}/site/signature.svg')  # the author's signature, top left
+if os.path.exists(f'{ROOT}/build/og.jpg'): shutil.copy(f'{ROOT}/build/og.jpg', f'{ROOT}/site/og.jpg')  # social preview (a capture of this page)
 os.makedirs(f'{ROOT}/site/fonts', exist_ok=True)
 for f in os.listdir(f'{ROOT}/build/fonts'):
     if f.startswith(('Bjork','geist')): shutil.copy(f'{ROOT}/build/fonts/{f}', f'{ROOT}/site/fonts/{f}')
