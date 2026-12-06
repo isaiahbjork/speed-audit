@@ -1,7 +1,7 @@
 """Render report card (PNG + PDF), cover, Lighthouse/waterfall/filmstrip shots from the measured data."""
 import json, os, sys, html, shutil
 from playwright.sync_api import sync_playwright
-ROOT = os.path.expanduser('~/upwork-portfolio/speed-audit')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R = f'{ROOT}/build/render'
 S = json.load(open(f'{ROOT}/lighthouse/summary.json'))
 W = json.load(open(f'{ROOT}/lighthouse/waterfall-runs.json'))  # real throttled loads, medians
@@ -91,7 +91,6 @@ def main():
         pg2.screenshot(path=f'{R}/report-card@2x.png')
         pg2.pdf(path=f'{ROOT}/report-card.pdf', width='1600px', height='1000px', print_background=True, page_ranges='1')
         shot(pg, f'{R}/cover.html', 1600, 1200, f'{ROOT}/cover.png')
-        shutil.copy(f'{ROOT}/report-card.png', f'{ROOT}/shot-3.png')  # Upwork shot 3 = the report card
         b.close()
     print('rendered')
 

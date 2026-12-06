@@ -1,6 +1,6 @@
 // Median of N Lighthouse runs per version x form factor -> lighthouse/summary.json + summary.md
 import fs from 'node:fs';
-const D = process.env.HOME + '/upwork-portfolio/speed-audit/lighthouse';
+const D = new URL('../lighthouse', import.meta.url).pathname;
 const med = a => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
 const out = {};
 for (const v of ['before', 'after']) for (const ff of ['mobile', 'desktop']) {

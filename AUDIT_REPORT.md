@@ -11,7 +11,7 @@ mobile test and **53.5 seconds** in a real throttled phone load. Almost every vi
 
 The cause wasn't your hosting or your design. It was **12.5 MB of downloads** on every visit:
 - photos uploaded straight from the camera;
-- seven code libraries that all had to load before the page could show anything;
+- eight code libraries that all had to load before the page could show anything;
 - a Google Map that loaded about 600 KB of scripts whether or not anyone looked at it.
 
 After the fixes the same page, with the same design, photos and words, shows its first screen in **1.0 second** in
@@ -44,7 +44,7 @@ Desktop: Performance 78 → 100, LCP 3.4 s → 0.4 s, CLS 0.030 → 0.002.
    on page load, even the ones far down the page. The phone spent its bandwidth on photos nobody had scrolled to yet.
 2. **The main photo was hidden from the browser.** It was a CSS background, so the browser only found it after
    downloading six stylesheets and eight scripts.
-3. **Seven libraries loaded before anything could appear:** jQuery, Swiper, GSAP with ScrollTrigger, AOS,
+3. **Eight libraries loaded before anything could appear:** jQuery, Swiper, GSAP with ScrollTrigger, AOS,
    Moment.js with every language, Lodash, plus Font Awesome and Animate.css. That is 12 render-blocking files on
    5 other domains. Together they ran a carousel, a sticky header, fade-ins and one date.
 4. **The fade-in library hid the headline** until those scripts had run.
@@ -76,7 +76,7 @@ Desktop: Performance 78 → 100, LCP 3.4 s → 0.4 s, CLS 0.030 → 0.002.
   - On phones, it is now a 19 KB image built into the page itself, so it appears with the first paint.
   - On larger screens, it is preloaded at high priority.
 - **Code:**
-  - All seven libraries were replaced by 2.6 KB of plain JavaScript that does the same jobs (carousel, sticky header,
+  - The six script libraries were replaced by 2.6 KB of plain JavaScript that does the same jobs (carousel, sticky header,
     menu, bag, date).
   - The fade-ins now use the browser's own scroll animations.
   - The CSS is trimmed and built into the page, so nothing blocks the first paint.

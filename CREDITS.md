@@ -1,8 +1,8 @@
 # Credits
 
 ## Photos (Unsplash License, free to use)
-Downloaded from images.unsplash.com. `photos-original/` holds the files as the "owner" uploaded them; that is what
-`/before/` serves. `/after/` serves crops of the same files.
+Downloaded from images.unsplash.com at full camera size, the way the shop uploaded them; that is what `/before/`
+serves (`before/img/` on the `gh-pages` branch). `/after/` serves crops of the same files.
 
 | File | Used for | Photographer | Source |
 |---|---|---|---|
@@ -25,7 +25,7 @@ Downloaded from images.unsplash.com. `photos-original/` holds the files as the "
 ## Fonts
 - Instrument Serif and Instrument Sans (Instrument), SIL Open Font License 1.1, via Google Fonts. `/before/` loads them
   from Google; `/after/` self-hosts subset copies (`build/fonts/hollis/`).
-- Bjork Grotesk, Geist Mono: compare page, report card and portfolio images only.
+- Bjork Grotesk and Geist Mono: the comparison page and the report card only.
 
 ## Libraries loaded by /before/ (from public CDNs, as shipped)
 jQuery 3.7.1 (MIT), Swiper 11 (MIT), GSAP 3.12.5 + ScrollTrigger (GreenSock standard license), AOS 2.3.4 (MIT),

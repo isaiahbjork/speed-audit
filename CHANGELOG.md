@@ -104,4 +104,4 @@ Desktop: Performance 78 → 100, LCP 3.4 s → 0.4 s, CLS 0.030 → 0.002, 12.5 
 | Largest Contentful Paint | 53.5 s | **452 ms** (runs 368–536 ms) |
 | First Contentful Paint | 3.6 s | **384 ms** |
 | Page fully loaded (onload) | 63.6 s | **0.67 s** |
-| Bytes on first load | 12.0 MB | **73 KB** |
+| Bytes on first load (as Chrome counts them; Lighthouse reports 12.5 MB) | 12.0 MB | **73 KB** |

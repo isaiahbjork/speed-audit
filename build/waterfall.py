@@ -5,7 +5,7 @@ Output: lighthouse/waterfall-<v>.json (median run), lighthouse/waterfall-runs.js
 import json, os, sys, time, shutil
 from playwright.sync_api import sync_playwright
 BASE = 'https://isaiahbjork.github.io/speed-audit'
-ROOT = os.path.expanduser('~/upwork-portfolio/speed-audit')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VID = os.path.join(ROOT, 'build', 'video'); os.makedirs(VID, exist_ok=True)
 
 def run(v, tag):

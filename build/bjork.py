@@ -1,4 +1,4 @@
-"""BJORK UI theme (tokens from ~/ui app/globals.css, dark mode) shared by render.py and landing.py."""
+"""Shared dark theme (colour tokens, fonts, Lighthouse score colours) for render.py and landing.py."""
 def font_css(base):
     faces = [('Bjork Grotesk Alpha', 'BjorkGroteskAlpha-Regular-v13', 400, 'normal'),
              ('Bjork Grotesk Alpha', 'BjorkGroteskAlpha-Medium-v13', 500, 'normal'),
@@ -30,7 +30,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-feature
 """
 
 def col(s):
-    # Lighthouse bands, tuned to the BJORK palette
+    # Lighthouse bands, tuned to the palette
     return '#22c55e' if s >= 90 else '#f59e0b' if s >= 50 else '#f87171'
 
 def gauge(score, size=120, stroke=9, fs=None):
@@ -44,7 +44,7 @@ def gauge(score, size=120, stroke=9, fs=None):
 <text x="50%" y="50%" dy=".35em" text-anchor="middle" fill="{k}" font-family="Bjork Grotesk Display,Bjork Grotesk Alpha,sans-serif" font-weight="600" letter-spacing="-.02em" font-size="{fs}">{score}</text></svg>"""
 
 def chrome(url):
-    """Browser top bar like the BJORK UI covers."""
+    """Browser top bar for the report images."""
     return f'<div class="chrome"><i></i><i></i><i></i><span class="url">{url}</span></div>'
 
 CHROME_CSS = """.chrome{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;background:#161616;border-bottom:1px solid var(--border)}

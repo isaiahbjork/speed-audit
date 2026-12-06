@@ -2,7 +2,7 @@
 Each crop matches what the BEFORE site shows with CSS object-fit, so both versions look the same."""
 from PIL import Image, ImageOps
 import os, json
-ROOT = os.path.expanduser('~/upwork-portfolio/speed-audit')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, OUT = f'{ROOT}/photos-original', f'{ROOT}/site/after/img'
 os.makedirs(OUT, exist_ok=True)
 for f in os.listdir(OUT): os.remove(f'{OUT}/{f}')

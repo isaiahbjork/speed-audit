@@ -1,6 +1,6 @@
 # Website speed and Core Web Vitals audit: Hollis Flower Studio
 
-One small-business homepage in two versions, both live on the same host and measured the same way. The before page is the site as it was shipped: camera-size photos, seven render-blocking CDN libraries, Google Fonts and an always-on map embed. The after page keeps the same design, copy and photos, and changes only the delivery.
+One small-business homepage in two versions, both live on the same host and measured the same way. The before page is the site as it was shipped: camera-size photos, eight render-blocking CDN libraries, Google Fonts and an always-on map embed. The after page keeps the same design, copy and photos, and changes only the delivery.
 
 ![The comparison page with both Lighthouse cards, then the optimised homepage loading and scrolling](docs/scroll.gif)
 
@@ -47,19 +47,19 @@ The before page re-measured at 62 / 91 / 96 / 82 with an LCP of 33.8 s, in line 
 - **One template, two deliveries.** `build/pages.py` writes both versions from the same markup and `build/site.css`, so the design can't drift. Only the delivery differs.
 - **Images (11.7 MB of the 12.5 MB).** The hero moved from a CSS background to a real `<picture>` that the preload scanner can find. Every photo is cut to its displayed shape as AVIF, WebP and JPEG at two or three widths with `srcset`/`sizes`. Below-the-fold photos load near the viewport, and every `<img>` has width and height. On phones, the 19 KB AVIF hero is inlined in the HTML, trading 26 KB of HTML for one less round trip before LCP.
 - **CSS and fonts.** Six render-blocking stylesheets became purged CSS inlined in `<head>`. The fonts are self-hosted, instanced and subset with fontTools, and given metric-matched local fallbacks (`size-adjust`, `ascent-override`), so the swap doesn't shift the layout. Font Awesome became two inline SVGs.
-- **JavaScript.** Eight parser-blocking scripts became one deferred, fingerprinted file of about 1 KB. Swiper became CSS scroll-snap. The GSAP sticky header became one IntersectionObserver. AOS became CSS scroll-driven animations (`animation-timeline: view()`). Moment.js and Lodash were replaced with `Intl` and nothing.
+- **JavaScript.** Eight parser-blocking scripts became one deferred, fingerprinted file of 2.6 KB (1.2 KB gzipped). Swiper became CSS scroll-snap. The GSAP sticky header became one IntersectionObserver. AOS became CSS scroll-driven animations (`animation-timeline: view()`). Moment.js and Lodash were replaced with `Intl` and nothing.
 - **Third parties.** The Google Maps embed loads on click instead of on page load.
 - **Caching.** GitHub Pages can't set headers, so the cache policy a real host should use ships as `_headers` and `.htaccess` in `/after/`.
 - **Measurement.** `build/measure.sh` runs Lighthouse five times per version and form factor, interleaved so machine load hits both alike, and `build/summarize.mjs` takes the medians. `build/waterfall.py` records real throttled loads in Chrome with every request and a video.
 
 ## Run locally
 
-Needs Node 20+, Python 3 with Pillow (AVIF) and fontTools, Playwright, ffmpeg and the `gh` CLI. The owner's original photos are not in this branch: they are what `/before/` serves, in the `gh-pages` branch under `before/img/`.
+Needs Node 20+, Python 3 with Pillow (AVIF) and fontTools, Playwright, ffmpeg and the `gh` CLI. `npm ci --prefix build` installs PurgeCSS, Terser, the Font Awesome brand icons and Lighthouse. The owner's original photos are not in this branch: they are what `/before/` serves, in the `gh-pages` branch under `before/img/`.
 
 ```bash
 python3 build/images.py && python3 build/pages.py   # both versions from one template
-NODE_PATH=<tools>/node_modules node build/build.mjs  # after: purge + inline CSS, fingerprint JS, copy headers
-RUNS=5 build/measure.sh <tools>/node_modules/.bin && node build/summarize.mjs
+node build/build.mjs                                 # after: purge + inline CSS, fingerprint JS, copy headers
+RUNS=5 build/measure.sh build/node_modules/.bin && node build/summarize.mjs
 RUNS=5 python3 build/waterfall.py
 python3 build/landing.py                             # the comparison page
 ```
@@ -69,3 +69,5 @@ python3 build/landing.py                             # the comparison page
 ## Credits
 
 The photos are Unsplash images standing in for the owner's uploads (Unsplash License). Instrument Serif and Instrument Sans are SIL OFL. See [CREDITS.md](CREDITS.md).
+
+Designed and built by [Isaiah Bjorklund](https://isaiahbjork.com).

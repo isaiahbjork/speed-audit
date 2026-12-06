@@ -1,11 +1,11 @@
 // Build the AFTER site from build/after.src.html (written by pages.py):
 // inline minified CSS, inline the mobile hero, preload the desktop hero, inline SVG icons, minify + fingerprint JS.
-// Run: NODE_PATH=<satools>/node_modules node build/build.mjs
+// Run: npm ci --prefix build && node build/build.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
-const require = createRequire(process.env.NODE_PATH.split(':')[0] + '/');
+const require = createRequire(process.env.NODE_PATH ? process.env.NODE_PATH.split(':')[0] + '/' : import.meta.url);
 const { PurgeCSS } = require('purgecss');
 const { minify } = require('terser');
 const brands = require('@fortawesome/free-brands-svg-icons');

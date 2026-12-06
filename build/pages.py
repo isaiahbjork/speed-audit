@@ -5,7 +5,7 @@
   AFTER (build/after.src.html -> build.mjs -> site/after/): same markup and CSS, delivered properly.
 Run: python3 build/pages.py  (needs images.py to have run first for the AFTER image manifest)"""
 import os, json, shutil, html as H
-ROOT = os.path.expanduser('~/upwork-portfolio/speed-audit')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://isaiahbjork.github.io/speed-audit'
 MAN = json.load(open(f'{ROOT}/build/images.json'))
 

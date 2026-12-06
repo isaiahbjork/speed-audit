@@ -1,0 +1,11 @@
+{
+  "name": "hollis-speed-audit-build",
+  "private": true,
+  "description": "Build and measurement tools for the before/after pages",
+  "dependencies": {
+    "@fortawesome/free-brands-svg-icons": "^6.7.2",
+    "lighthouse": "~12.8.2",
+    "purgecss": "^7.0.2",
+    "terser": "^5.51.4"
+  }
+}
