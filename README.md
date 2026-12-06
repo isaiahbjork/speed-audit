@@ -70,4 +70,6 @@ python3 build/landing.py                             # the comparison page
 
 The photos are Unsplash images standing in for the owner's uploads (Unsplash License). Instrument Serif and Instrument Sans are SIL OFL. See [CREDITS.md](CREDITS.md).
 
+The Bjork Grotesk font files in `build/fonts/` are under their own license, and the signature mark (`build/brand/signature.svg`) is not licensed for reuse: [LICENSE-BJORK-GROTESK.md](build/fonts/LICENSE-BJORK-GROTESK.md).
+
 Designed and built by [Isaiah Bjorklund](https://isaiahbjork.com).
