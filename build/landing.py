@@ -77,7 +77,7 @@ html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 <main><header>
 <span class="pill"><span class="chip accent">Case study</span>Website speed &amp; quality audit</span>
 <h1 class="display">Same design, same photos. <em>{fmt_s(bm['lcp'])} → </em><span class="n">{fmt_s(am['lcp'])}</span><em> on a phone.</em></h1>
-<p class="lede">Hollis Flower Studio's homepage, shipped the way a lot of small-business sites are: the owner's camera-size photos, a CSS-background hero, Google Fonts and seven CDN libraries in the &lt;head&gt;, a Google Maps embed and an announcement bar that jQuery drops in after load. The after version has the same design, copy and photos; only the delivery changed. Both are live on the same host, so you can check them yourself in PageSpeed Insights or DevTools.</p>
+<p class="lede">Hollis Flower Studio's homepage, shipped the way a lot of small-business sites are: the owner's camera-size photos, a CSS-background hero, Google Fonts and eight CDN libraries in the &lt;head&gt;, a Google Maps embed and an announcement bar that jQuery drops in after load. The after version has the same design, copy and photos; only the delivery changed. Both are live on the same host, so you can check them yourself in PageSpeed Insights or DevTools.</p>
 <div class="stats">
 <div><span class="label">Performance</span><b>{bm['performance']} → {am['performance']}</b><span class="chip">+{am['performance']-bm['performance']} pts</span></div>
 <div><span class="label">LCP · Lighthouse mobile</span><b>{fmt_s(am['lcp'])}</b><span class="chip">{bm['lcp']/am['lcp']:.0f}× faster</span></div>
