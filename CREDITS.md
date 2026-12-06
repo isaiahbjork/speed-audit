@@ -25,7 +25,8 @@ serves (`before/img/` on the `gh-pages` branch). `/after/` serves crops of the s
 ## Fonts
 - Instrument Serif and Instrument Sans (Instrument), SIL Open Font License 1.1, via Google Fonts. `/before/` loads them
   from Google; `/after/` self-hosts subset copies (`build/fonts/hollis/`).
-- Bjork Grotesk and Geist Mono: the comparison page and the report card only.
+- Bjork Grotesk and Geist Mono: the comparison page and the report card only. Bjork Grotesk is by Isaiah Bjorklund, under its own
+  license (`LICENSE-BJORK-GROTESK.md` next to the font files); Geist Mono is SIL Open Font License 1.1.
 
 ## Libraries loaded by /before/ (from public CDNs, as shipped)
 jQuery 3.7.1 (MIT), Swiper 11 (MIT), GSAP 3.12.5 + ScrollTrigger (GreenSock standard license), AOS 2.3.4 (MIT),
