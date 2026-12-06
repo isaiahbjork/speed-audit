@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+__pycache__/
+# generated: the deployed site, rendered images, recordings, raw reports, original uploads
+site/
+build/render/
+build/video/
+lighthouse/*.report.*
+lighthouse/waterfall-*
+photos-original/

@@ -1,0 +1,346 @@
+{
+ "before-mobile": {
+  "performance": 64,
+  "accessibility": 91,
+  "bestPractices": 96,
+  "seo": 82,
+  "fcp": 4107.6255,
+  "lcp": 32834.40300000001,
+  "cls": 0.04860267314702309,
+  "tbt": 57,
+  "si": 4399.544,
+  "kb": 12782,
+  "requests": 53,
+  "byType": {
+   "total": [
+    51,
+    12778
+   ],
+   "image": [
+    16,
+    11769
+   ],
+   "script": [
+    21,
+    789
+   ],
+   "font": [
+    4,
+    175
+   ],
+   "stylesheet": [
+    6,
+    37
+   ],
+   "document": [
+    2,
+    6
+   ],
+   "other": [
+    2,
+    0
+   ],
+   "media": [
+    0,
+    0
+   ],
+   "third-party": [
+    51,
+    12778
+   ]
+  },
+  "thirdParty": 33,
+  "runs": [
+   {
+    "performance": 63,
+    "lcp": 33551,
+    "tbt": 101,
+    "cls": 0.049
+   },
+   {
+    "performance": 65,
+    "lcp": 32899,
+    "tbt": 54,
+    "cls": 0.049
+   },
+   {
+    "performance": 62,
+    "lcp": 28106,
+    "tbt": 98,
+    "cls": 0.049
+   },
+   {
+    "performance": 64,
+    "lcp": 27627,
+    "tbt": 57,
+    "cls": 0.049
+   },
+   {
+    "performance": 65,
+    "lcp": 32834,
+    "tbt": 41,
+    "cls": 0.049
+   }
+  ],
+  "n": 5,
+  "medianRun": 5
+ },
+ "before-desktop": {
+  "performance": 78,
+  "accessibility": 91,
+  "bestPractices": 96,
+  "seo": 82,
+  "fcp": 1166.48,
+  "lcp": 3404.0830000000005,
+  "cls": 0.02986290878644602,
+  "tbt": 0,
+  "si": 1224.4940000000001,
+  "kb": 12797,
+  "requests": 53,
+  "byType": {
+   "total": [
+    51,
+    12791
+   ],
+   "image": [
+    16,
+    11783
+   ],
+   "script": [
+    21,
+    788
+   ],
+   "font": [
+    4,
+    176
+   ],
+   "stylesheet": [
+    6,
+    37
+   ],
+   "document": [
+    2,
+    6
+   ],
+   "other": [
+    2,
+    0
+   ],
+   "media": [
+    0,
+    0
+   ],
+   "third-party": [
+    51,
+    12791
+   ]
+  },
+  "thirdParty": 33,
+  "runs": [
+   {
+    "performance": 81,
+    "lcp": 2791,
+    "tbt": 0,
+    "cls": 0.042
+   },
+   {
+    "performance": 80,
+    "lcp": 3001,
+    "tbt": 0,
+    "cls": 0.03
+   },
+   {
+    "performance": 73,
+    "lcp": 6096,
+    "tbt": 0,
+    "cls": 0.03
+   },
+   {
+    "performance": 78,
+    "lcp": 3404,
+    "tbt": 0,
+    "cls": 0.03
+   },
+   {
+    "performance": 75,
+    "lcp": 5022,
+    "tbt": 0,
+    "cls": 0.042
+   }
+  ],
+  "n": 5,
+  "medianRun": 4
+ },
+ "after-mobile": {
+  "performance": 100,
+  "accessibility": 100,
+  "bestPractices": 100,
+  "seo": 100,
+  "fcp": 1015.198,
+  "lcp": 1015.198,
+  "cls": 0.0004738289764591749,
+  "tbt": 0,
+  "si": 1015.198,
+  "kb": 73,
+  "requests": 6,
+  "byType": {
+   "total": [
+    5,
+    73
+   ],
+   "font": [
+    3,
+    39
+   ],
+   "document": [
+    1,
+    32
+   ],
+   "script": [
+    1,
+    1
+   ],
+   "stylesheet": [
+    0,
+    0
+   ],
+   "image": [
+    0,
+    0
+   ],
+   "media": [
+    0,
+    0
+   ],
+   "other": [
+    0,
+    0
+   ],
+   "third-party": [
+    5,
+    73
+   ]
+  },
+  "thirdParty": 0,
+  "runs": [
+   {
+    "performance": 100,
+    "lcp": 1005,
+    "tbt": 0,
+    "cls": 0
+   },
+   {
+    "performance": 100,
+    "lcp": 1040,
+    "tbt": 21,
+    "cls": 0
+   },
+   {
+    "performance": 100,
+    "lcp": 1015,
+    "tbt": 0,
+    "cls": 0
+   },
+   {
+    "performance": 100,
+    "lcp": 1016,
+    "tbt": 0,
+    "cls": 0
+   },
+   {
+    "performance": 100,
+    "lcp": 982,
+    "tbt": 0,
+    "cls": 0
+   }
+  ],
+  "n": 5,
+  "medianRun": 3
+ },
+ "after-desktop": {
+  "performance": 100,
+  "accessibility": 100,
+  "bestPractices": 100,
+  "seo": 100,
+  "fcp": 334.487,
+  "lcp": 378.8805,
+  "cls": 0.0017656659972127367,
+  "tbt": 0,
+  "si": 388.574157326742,
+  "kb": 102,
+  "requests": 6,
+  "byType": {
+   "total": [
+    6,
+    102
+   ],
+   "font": [
+    3,
+    40
+   ],
+   "document": [
+    1,
+    32
+   ],
+   "image": [
+    1,
+    29
+   ],
+   "script": [
+    1,
+    1
+   ],
+   "stylesheet": [
+    0,
+    0
+   ],
+   "media": [
+    0,
+    0
+   ],
+   "other": [
+    0,
+    0
+   ],
+   "third-party": [
+    6,
+    102
+   ]
+  },
+  "thirdParty": 0,
+  "runs": [
+   {
+    "performance": 100,
+    "lcp": 418,
+    "tbt": 0,
+    "cls": 0.002
+   },
+   {
+    "performance": 100,
+    "lcp": 401,
+    "tbt": 0,
+    "cls": 0.002
+   },
+   {
+    "performance": 100,
+    "lcp": 379,
+    "tbt": 0,
+    "cls": 0.008
+   },
+   {
+    "performance": 100,
+    "lcp": 339,
+    "tbt": 0,
+    "cls": 0.002
+   },
+   {
+    "performance": 100,
+    "lcp": 324,
+    "tbt": 0,
+    "cls": 0.002
+   }
+  ],
+  "n": 5,
+  "medianRun": 3
+ }
+}

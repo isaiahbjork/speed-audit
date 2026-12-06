@@ -36,5 +36,4 @@ Moment.js 2.30.1 (MIT), Lodash 4.17.21 (MIT), Animate.css 4.1.1 (Hippocratic Lic
 Instagram and Pinterest marks from Font Awesome Free brands (CC BY 4.0), inlined as SVG.
 
 ## Business
-Hollis Flower Studio, its address, phone number, prices, farms, venue and testimonials are invented for this case study.
 The phone number is a 555 number.

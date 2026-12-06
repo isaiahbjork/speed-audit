@@ -1,0 +1,25 @@
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-serif.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-italic.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/instrument-sans-400-600.woff2) format('woff2')}
+@font-face{font-family:'IS Fallback';font-style:normal;src:local('Times New Roman'),local('TimesNewRomanPSMT'),local('Liberation Serif');size-adjust:82.8%;ascent-override:119.6%;descent-override:37.5%;line-gap-override:0%}
+@font-face{font-family:'IS Fallback';font-style:italic;src:local('Times New Roman Italic'),local('TimesNewRomanPS-ItalicMT'),local('Liberation Serif Italic');size-adjust:87.6%;ascent-override:113.1%;descent-override:35.4%;line-gap-override:0%}
+@font-face{font-family:'Sans Fallback';src:local('Arial'),local('ArialMT'),local('Liberation Sans');size-adjust:103.7%;ascent-override:93.6%;descent-override:24.1%;line-gap-override:0%}
+:root{--serif:'Instrument Serif','IS Fallback',Georgia,serif;--sans:'Instrument Sans','Sans Fallback',system-ui,sans-serif}
+.skip{position:absolute;left:16px;top:-60px;z-index:50;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;text-decoration:none;font-size:14px}
+.skip:focus{top:12px}
+html{scroll-behavior:smooth}
+.top-sentinel{top:180px}
+.journal{overflow:visible}
+.journal .swiper-wrapper{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.journal .swiper-wrapper::-webkit-scrollbar{display:none}
+.journal .swiper-slide{scroll-snap-align:start}
+.map-facade{color:var(--cream)}
+.hero-media img{background:var(--night)}
+@supports (animation-timeline:view()){
+@media (prefers-reduced-motion:no-preference){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 60%}}
+@keyframes rv{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}}
+picture.defer img{opacity:0;transition:opacity .6s var(--ease)}
+picture.defer img.in{opacity:1}
+@media (prefers-reduced-motion:reduce){picture.defer img{opacity:1}}
+/* skip style, layout and paint for everything below the first screen until it nears the viewport */
+main>section:not(.hero),.foot{content-visibility:auto;contain-intrinsic-size:auto 900px}
